@@ -1,5 +1,3 @@
-=== File: _Sidebar.md ===
-
 # LibQurl
 
 **[← Back to Project](https://github.com/YOURNAME/LibQurl)**

@@ -19,11 +19,11 @@ That's it. DLLs are resolved automatically. No manual path configuration needed.
 
 ### Manual
 
-If you're not using Aris, place `libcurl.dll` (and any SSL backend DLLs) somewhere on your system, then pass the path to `__New`:
+If you're not using Aris, place the provided libcurl binaries (or your own copy of `libcurl.dll`) somewhere on your system, then pass the path to LibQurl():
 
 ```ahk
-#Include "path\to\LibQurl.ahk"
-curl := LibQurl("C:\path\to\libcurl.dll", "WolfSSL")
+#Include <LibQurl>
+curl := LibQurl("C:\path\to\libcurl.dll")
 ```
 
 ## SSL Backend Selection

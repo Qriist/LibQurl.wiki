@@ -45,20 +45,20 @@ MsgBox curl.ListOpts(easy_handle)
 
 LibQurl exposes the full libcurl option set. The following are some of the most frequently used. For the complete list, see the [libcurl options reference](https://curl.se/libcurl/c/curl_easy_setopt.html).
 
-| Option | Purpose |
-|--------|---------|
-| `URL` | Target URL for the transfer. |
-| `CUSTOMREQUEST` | Override the HTTP verb. e.g. `"PUT"`, `"DELETE"`, `"PATCH"`. |
-| `POST` / `POSTFIELDS` | Enable and set POST body data. Usually set via `SetPost()`. |
-| `UPLOAD` | Enable upload mode. Usually set via `SetUpload()`. |
-| `HTTPHEADER` | Custom request headers. Usually set via `SetHeaders()`. |
-| `CAINFO` | Path to CA certificate bundle for SSL verification. |
-| `FOLLOWLOCATION` | Follow HTTP redirects. On by default. |
-| `MAXREDIRS` | Redirect limit. Default 30. |
-| `TIMEOUT` | Total transfer timeout in seconds. |
-| `CONNECTTIMEOUT` | Connection timeout in seconds. |
-| `USERAGENT` | Value for the `User-Agent` header. |
-| `ACCEPT_ENCODING` | Accepted compression encodings. Empty string enables all. On by default. |
+| Option                | Purpose                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| `URL`                 | Target URL for the transfer.                                             |
+| `CUSTOMREQUEST`       | Override the HTTP verb. e.g. `"PUT"`, `"DELETE"`, `"PATCH"`.             |
+| `POST` / `POSTFIELDS` | Enable and set POST body data. Usually set via `SetPost()`.              |
+| `UPLOAD`              | Enable upload mode. Usually set via `SetUpload()`.                       |
+| `HTTPHEADER`          | Custom request headers. Usually set via `SetHeaders()`.                  |
+| `CAINFO`              | Path to CA certificate bundle for SSL verification.                      |
+| `FOLLOWLOCATION`      | Follow HTTP redirects. On by default.                                    |
+| `MAXREDIRS`           | Redirect limit. Default 30.                                              |
+| `TIMEOUT`             | Total transfer timeout in seconds.                                       |
+| `CONNECTTIMEOUT`      | Connection timeout in seconds.                                           |
+| `USERAGENT`           | Value for the `User-Agent` header.                                       |
+| `ACCEPT_ENCODING`     | Accepted compression encodings. Empty string enables all. On by default. |
 
 ## Multi Handle Options
 

@@ -8,7 +8,7 @@
 
 - [Home](https://github.com/Qriist/LibQurl/wiki/Home)
 - [Getting Started](https://github.com/Qriist/LibQurl/wiki/Getting-Started)
-- [Terminology and Conventions](https://github.com/Qriist/LibQurl/wiki/Terminology%E2%80%90and%E2%80%90Conventions.md)
+- [Terminology and Conventions](https://github.com/Qriist/LibQurl/wiki/Terminology-and-Conventions.md)
 - [Error Handling](https://github.com/Qriist/LibQurl/wiki/Error-Handling)
 
 **Operations**

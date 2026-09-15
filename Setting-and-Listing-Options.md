@@ -81,7 +81,7 @@ For the full list of multi options, see the [libcurl multi interface reference](
 
 ## Discovering what SetOpt parameters your libcurl supports
 
-LibQurl uses the documented option discovery API to extract SetOpt constants as it loads. Therefore, you can determine what is known to your copy of libcurl by inspecting curl.Opt`:
+LibQurl uses the documented option discovery API to extract SetOpt constants as it loads. Therefore, you can determine what is known to your copy of libcurl by inspecting `curl.Opt`:
 
 ```ahk
 ; All CURLOPT options known to your version of libcurl

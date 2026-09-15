@@ -11,8 +11,8 @@
 
 Aris handles the library and its DLL dependencies in one step:
 
-```ahk
-#Include "*i <Aris\Qriist\LibQurl>"
+```cmd
+Aris i Qriist/LibQurl
 ```
 
 That's it. DLLs are resolved automatically. No manual path configuration needed.

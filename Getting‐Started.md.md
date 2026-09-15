@@ -9,7 +9,7 @@
 
 ### Aris (Recommended)
 
-Aris handles the library and its DLL dependencies in one step:
+Aris handles the library and its DLL dependencies in one step, provided you open a cmd window from your project's root directory:
 
 ```cmd
 Aris i Qriist/LibQurl
@@ -28,7 +28,7 @@ curl := LibQurl("C:\path\to\libcurl.dll")
 
 ## SSL Backend Selection
 
-`__New` accepts an optional preferred SSL backend as its second parameter. The default is **WolfSSL**.
+`LibQurl()` accepts an optional preferred SSL backend as its second parameter. The default is **WolfSSL**.
 
 If the requested backend is not available in your libcurl build, LibQurl walks a fallback chain:
 
@@ -55,7 +55,7 @@ curl.Sync()
 body := curl.GetLastBody()
 ```
 
-No explicit handle creation, no callback setup, no write-target configuration. The default easy handle is established by `__New`. The default download mode is Magic (in-memory up to 50 MB, then disk). Compressed transfers are enabled.
+No explicit handle creation, no callback setup, no write-target configuration. The default easy handle is established by `LibQurl()`. The default download mode is Magic (in-memory up to 50 MB, then disk). Compressed transfers are enabled.
 
 ## Where to Go Next
 

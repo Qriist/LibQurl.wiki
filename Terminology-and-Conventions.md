@@ -42,7 +42,7 @@ LibQurl wraps five libcurl API families, each with its own handle type:
 
 These are used in numerous locations throughout the library, with a few common examples being:
 ```ahk
-curl.SetOpt("Url", "https://www.google.com/", easy_handle)
+curl.SetOpt("URL", "https://www.google.com/", easy_handle)
 curl.ReadyAsync([easy_handle],multi_handle)
 mime_handle := curl.MimeInit(easy_handle)
 ```

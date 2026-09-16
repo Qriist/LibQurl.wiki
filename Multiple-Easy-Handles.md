@@ -71,7 +71,7 @@ Use `DupeInit` when you want a fresh handle pre-configured with the same options
 curl.EasyCleanup(easy_handle_a)
 ```
 
-If you clean up the last remaining easy handle, `LibQurl` automatically creates a fresh default so you are never left without one. See [Terminology and Conventions](https://github.com/Qriist/LibQurl/wiki/Terminology-and-Conventions.md).
+If you clean up the last remaining easy handle, `LibQurl` automatically creates a fresh default so you are never left without one. See [Terminology and Conventions](https://github.com/Qriist/LibQurl/wiki/Terminology-and-Conventions).
 
 ## Where to Go Next
 

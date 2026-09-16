@@ -1,5 +1,3 @@
-# Multiple Easy Handles
-
 A single `LibQurl()` instance can manage any number of easy handles. Each handle maintains its own independent set of options, write targets, and transfer state.
 
 ## Creating Handles

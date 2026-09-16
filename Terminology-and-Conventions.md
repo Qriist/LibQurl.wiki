@@ -70,6 +70,7 @@ To disable:
 ```ahk
 curl.autoResetToGET := 0
 ```
+This is currently a class-wide convention but will be changed to per-handle in the future.
 
 ## Default Download Mode
 

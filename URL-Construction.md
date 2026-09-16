@@ -108,7 +108,7 @@ url_handle := curl.UrlInit()
 curl.UrlSet("URL", "https://api.example.com", ["PATH_AS_IS"], url_handle)
 target := curl.UrlGet("URL",, url_handle)
 
-curl.SetOpt("URL", target, url_handle)
+curl.SetOpt("URL", target)
 curl.Sync()
 ```
 

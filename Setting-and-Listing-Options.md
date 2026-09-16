@@ -1,5 +1,3 @@
-# Setting and Listing Options
-
 ## Setting Options
 
 `SetOpt` configures a single option on an easy handle. The first parameter is the option name, the second is the value.

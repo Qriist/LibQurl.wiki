@@ -1,5 +1,3 @@
-# Download Modes
-
 LibQurl supports three download modes for the response body. The default is **Magic**. You can override per-handle with `WriteToMem()`, `WriteToFile()`, or `WriteToMagic()`.
 
 Headers have their own parallel pair: `HeaderToMem()` and `HeaderToFile()`.
@@ -74,11 +72,11 @@ body := curl.GetLastBody("CP1252")
 
 It also accepts three **sentinel values** that bypass encoding and return the raw stored object, but only if the stored type matches:
 
-| Sentinel | Returns raw object if stored type is |
-|----------|--------------------------------------|
-| `"Object"` | any Object |
-| `"File"` | `File` |
-| `"Buffer"` | `Buffer` |
+| Sentinel   | Returns raw object if stored type is |
+| ---------- | ------------------------------------ |
+| `"Object"` | any Object                           |
+| `"File"`   | `File`                               |
+| `"Buffer"` | `Buffer`                             |
 
 If the sentinel does not match the stored type, the method falls through to normal text retrieval.
 
@@ -118,23 +116,23 @@ headers := curl.GetLastHeaders(easy_handle)
 
 ### Quick Reference
 
-| You want... | Call |
-|-------------|------|
-| Body as UTF-8 text (default) | `curl.GetLastBody()` |
-| Body as a specific encoding | `curl.GetLastBody("CP1252")` |
-| Raw object, check type yourself | `curl.GetLastBody("Object")` |
-| Force File return (if it is a File) | `curl.GetLastBody("File")` |
-| Force Buffer return (if it is a Buffer) | `curl.GetLastBody("Buffer")` |
-| Specific handle | `curl.GetLastBody(, easy_handle)` |
+| You want...                             | Call                              |
+| --------------------------------------- | --------------------------------- |
+| Body as UTF-8 text (default)            | `curl.GetLastBody()`              |
+| Body as a specific encoding             | `curl.GetLastBody("CP1252")`      |
+| Raw object, check type yourself         | `curl.GetLastBody("Object")`      |
+| Force File return (if it is a File)     | `curl.GetLastBody("File")`        |
+| Force Buffer return (if it is a Buffer) | `curl.GetLastBody("Buffer")`      |
+| Specific handle                         | `curl.GetLastBody(, easy_handle)` |
 
 ## Choosing a Mode
 
-| Situation | Mode |
-|-----------|------|
-| API response, JSON, small payload | Memory |
-| Large file, archive, you want it on disk | File |
-| API where payloads are usually small but can spike | Magic (default) |
-| You want to cap memory usage at a specific size | Magic with custom threshold |
+| Situation                                          | Mode                        |
+| -------------------------------------------------- | --------------------------- |
+| API response, JSON, small payload                  | Memory                      |
+| Large file, archive, you want it on disk           | File                        |
+| API where payloads are usually small but can spike | Magic (default)             |
+| You want to cap memory usage at a specific size    | Magic with custom threshold |
 
 ## Where to Go Next
 

@@ -1,5 +1,3 @@
-# POST and Upload
-
 LibQurl provides two methods for sending data, each targeting a different use case:
 
 | Method | Use case | Accepted sources |

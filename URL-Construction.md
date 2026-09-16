@@ -38,15 +38,15 @@ full := curl.UrlGet("URL", ["DEFAULT_PORT"])
 
 ### Null Behavior
 
-By default, a part that was never set returns a `Null()` sentinel. You can change this to return an empty string:
+By default, a part that was never set returns a `Null()` sentinel. You can change this to return an empty string on a per-handle basis:
 
 ```ahk
-fragment := curl.UrlGet("FRAGMENT")
+fragment := curl.UrlGet("FRAGMENT", url_handle)
 if (Type(fragment) = "Null")
     MsgBox "No fragment was set."
 
-curl.UrlPartReturnsNull(false)
-fragment := curl.UrlGet("FRAGMENT")  ; returns ""
+curl.UrlPartReturnsNull(false, url_handle)
+fragment := curl.UrlGet("FRAGMENT", url_handle)  ; returns ""
 ```
 
 ## Available Parts

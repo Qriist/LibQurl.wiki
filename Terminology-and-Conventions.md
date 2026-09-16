@@ -1,5 +1,3 @@
-
-
 This page defines the naming and behavioral conventions used throughout LibQurl and this wiki. If a term or pattern here seems unfamiliar, this is the place to look.
 
 ## Sync and Async

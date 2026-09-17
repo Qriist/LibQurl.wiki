@@ -1,8 +1,8 @@
 # LibQurl
 
-A full [libcurl](https://curl.se/) wrap for AHKv2.
+The guiding principle of LibQurl is to abstract away nearly of the lifetime management that the average AHKv2 user would find frustrating about [libcurl](https://curl.se/). 
 
-Much work has been done to abstract away the need for a full understanding of curl's rather arcane architecture, while still allowing complete access to those inner workings when required.
+However, abstracted does not mean absent. There are an immense number of ways to productively use libcurl for network transactions. The defaults are therefore intended to be sane without becoming restricted. This is permeated throughout all areas of the class, including down to which parameters are optional in which method signatures.
 
 ## Quick Example
 

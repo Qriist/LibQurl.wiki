@@ -11,23 +11,6 @@ LibQurl renames libcurl's two transfer verbs to reflect their intent:
 
 A single `LibQurl()` instance can drive any number of both. All options are remembered per-handle.
 
-## Option Naming
-
-CURLOPT options accept three equivalent forms:
-
-```ahk
-; Bare option name (preferred in this wiki)
-curl.SetOpt("CAINFO", "C:\certs\bundle.crt", easy_handle)
-
-; Full libcurl name
-curl.SetOpt("CURLOPT_CAINFO", "C:\certs\bundle.crt", easy_handle)
-
-; Underlying constant
-curl.SetOpt(10002, "C:\certs\bundle.crt", easy_handle)
-```
-
-All other interfaces — CURLINFO, CURLMOPT, CURLSHOPT, CURLU — use bare names only. There is no prefix form and no constant form. See [Setting and Listing Options](https://github.com/Qriist/LibQurl/wiki/Setting-and-Listing-Options) for examples.
-
 ## Handles
 
 LibQurl wraps five libcurl API families, each with its own handle type:
@@ -48,6 +31,23 @@ mime_handle := curl.MimeInit(easy_handle)
 ```
 
 If you clean up the last handle of a non-mime type (Easy, Multi, Share, Url), LibQurl automatically creates a fresh one so you are never left without a default. MIME handles do not auto-recreate.
+
+## Option Naming
+
+CURLOPT options accept three equivalent forms:
+
+```ahk
+; Bare option name (preferred in this wiki)
+curl.SetOpt("CAINFO", "C:\certs\bundle.crt", easy_handle)
+
+; Full libcurl name
+curl.SetOpt("CURLOPT_CAINFO", "C:\certs\bundle.crt", easy_handle)
+
+; Underlying constant
+curl.SetOpt(10002, "C:\certs\bundle.crt", easy_handle)
+```
+
+All other interfaces — CURLINFO, CURLMOPT, CURLSHOPT, CURLU — use bare names only. There is no prefix form and no constant form. See [Setting and Listing Options](https://github.com/Qriist/LibQurl/wiki/Setting-and-Listing-Options) for examples.
 
 ## Null()
 

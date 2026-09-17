@@ -1,1 +1,1 @@
-[LibQurl](https://github.com/Qriist/LibQurl) · AutoHotkey v2 libcurl wrapper · [Home](https://github.com/Qriist/LibQurl/wiki/Home) · [curl](https://curl.se/) · [libcurl](https://curl.se/libcurl/c/libcurl.html)
+[LibQurl](https://github.com/Qriist/LibQurl) · A fully featured AutoHotkey v2 [libcurl](https://curl.se/libcurl/c/libcurl.html) wrapper

@@ -30,7 +30,7 @@ curl.ConfigureDebug("-header")
 curl.ConfigureDebug(["ssl", "+header", "-dns"])
 
 ; Disable all logging
-curl.ConfigueDebug() ;passes ["-all"]
+curl.ConfigureDebug() ;passes ["-all"]
 ```
 Per the libcurl [trace documentation](https://curl.se/libcurl/c/curl_global_trace.html), you can use no prefix ("all"), plus ("+all"), or minus ("-all") to control the debug level for any component. "-all" is equivalent to not calling this in the first place.
 

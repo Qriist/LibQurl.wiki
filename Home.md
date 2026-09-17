@@ -4,7 +4,9 @@ The guiding principle of LibQurl is to abstract away most of the lifetime manage
 
 However, abstracted does not mean absent. There are an immense number of ways to productively use libcurl for network transactions. The supplied defaults are therefore intended to be sane without becoming restrictive. 
 
-As you read the documentation, keep in mind that almost everything in libcurl runs off of some variety of handle. While you won't see many in the examples, it can be assumed that any "handleless" call uses an internally-supplied default handle when the final parameter is `unset`. The API Reference at the bottom of the sidebar contains the full signature of every implemented method.
+As you read the documentation, keep in mind that almost everything in libcurl runs off of some variety of handle. While you won't see many in the examples, it can be assumed that any "handleless" call uses an internally-supplied default handle when the final parameter is `unset`. The API Reference at the bottom of the sidebar contains the full signature of every implemented method if you're ever in doubt.
+
+See [Getting Started](https://github.com/Qriist/LibQurl/wiki/Getting-Started) for installation, SSL backend selection, and full setup.
 
 ## Quick Example
 
@@ -16,8 +18,17 @@ curl.SetOpt("URL", "https://httpbin.org/get")
 curl.Sync()
 body := curl.GetLastBody()
 ```
+<details>
+  <summary>Explanation</summary>
 
-See [Getting Started](https://github.com/Qriist/LibQurl/wiki/Getting-Started) for installation, SSL backend selection, and full setup.
+- `LibQurl()` loads the DLL, initializes libcurl, probes and selects the SSL backend (WolfSSL default), creates the initial multi handle and easy handle, sets sensible defaults (compression, redirects, error buffer, cert bundle), and prepares the Magic download target.
+
+- `SetOpt("URL", ...)` stores the value in the handle's options record and calls `curl_easy_setopt` under the hood to set libcurl's network destination.
+
+- `Sync()` initializes the Magic storage destination, then calls `curl_easy_perform`. libcurl handles DNS, TCP, TLS, the HTTP request, and the response write. On completion, `ClearPost` is invoked automatically.
+
+- `GetLastBody()` retrieves the stored body from the handle map, detects whether it landed as a `Buffer` or a `File`, and returns it as a UTF-8 string.
+</details>
 
 ## Highlights
 

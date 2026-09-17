@@ -1,4 +1,4 @@
-The Multi Handle manages a pool of easy handles for concurrent, non-blocking transfers. This reference lists the public Core methods that operate on a `multi_handle`, their primary function, and links to the official libcurl documentation.
+The multi_handle manages a pool of easy_handles for concurrent, non-blocking transfers. This reference lists the public Core methods that operate on a multi_handle, their primary function, and links to the official libcurl documentation.
 
 ## Lifecycle
 

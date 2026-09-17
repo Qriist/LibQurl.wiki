@@ -48,3 +48,4 @@ body := curl.GetLastBody()
 - **Foundations** — installation, terminology, error model
 - **Operations** — step-by-step guides grounded in working test cases
 - **API Reference** — per-handle method reference with signatures and return values
+- **Code Snippets** — code excerpts taken from real projects

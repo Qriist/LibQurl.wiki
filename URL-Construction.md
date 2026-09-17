@@ -15,8 +15,10 @@ url_handle := curl.UrlInit()
 ```ahk
 ret := curl.UrlSet("SCHEME", "https")
 ret := curl.UrlSet("HOST", "www.google.com")
-ret := curl.UrlSet("PATH", "/search?q=test")
-ret := curl.UrlSet("QUERY", "q=test&lang=en")
+ret := curl.UrlSet("PATH", "/search")
+
+flags := ["APPENDQUERY", "URLENCODE"]
+ret := curl.UrlSet("QUERY", "q=test&lang=en",flags)
 ```
 
 ## Getting Parts

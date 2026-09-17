@@ -7,7 +7,7 @@ LibQurl provides two methods for sending data, each targeting a different use ca
 
 Both are followed by `Sync()` or `Async()` to perform the transfer.
 
-*Buffer support in SetUpload is planned but requires some extensions to the Storage class
+*Buffer support in SetUpload is planned but requires some extensions to the Storage class.
 
 
 ## POST

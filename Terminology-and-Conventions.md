@@ -34,7 +34,7 @@ LibQurl wraps five libcurl API families, each with its own handle type:
 
 | Handle | Created by | Cleans up with | Auto-recreates? |
 |--------|-----------|---------------|-----------------|
-| `easy_handle` | `EasyInit()` | `Cleanup()` | Yes |
+| `easy_handle` | `Init()`<b>`EasyInit()` | `Cleanup()` | Yes |
 | `multi_handle` | `MultiInit()` | `MultiCleanup()` | Yes |
 | `share_handle` | `ShareInit()` | `ShareCleanup()` | Yes |
 | `mime_handle` | `MimeInit()` | `MimeCleanup()` | **No** |

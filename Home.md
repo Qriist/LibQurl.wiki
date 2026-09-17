@@ -4,7 +4,7 @@ The guiding principle of LibQurl is to abstract away most of the lifetime manage
 
 However, abstracted does not mean absent. There are an immense number of ways to productively use libcurl for network transactions. The supplied defaults are therefore intended to be sane without becoming restrictive. 
 
-As you read the documentation, keep in mind that almost everything in libcurl runs off of some variety of handle. While you won't see many in the examples, it can be assumed that any "handleless" call uses an internally-supplied default handle. The API Reference at the bottom of the sidebar contains the full signature of every implemented method.
+As you read the documentation, keep in mind that almost everything in libcurl runs off of some variety of handle. While you won't see many in the examples, it can be assumed that any "handleless" call uses an internally-supplied default handle when the final parameter is `unset`. The API Reference at the bottom of the sidebar contains the full signature of every implemented method.
 
 ## Quick Example
 

@@ -52,7 +52,7 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
 }
 ```
 
-## Early exit based on a github repo's current version
+## Early exit based on a Github repo's current version
 ```ahk
 ;determine the latest SQLite3MultipleCiphers source code
 ;this is done before creating the first cmd window to prevent flashes if there's nothing to do

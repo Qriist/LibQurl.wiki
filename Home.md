@@ -6,6 +6,8 @@ However, abstracted does not mean absent. There are an immense number of ways to
 
 ## Quick Example
 
+This is the minimum viable transfer:
+
 ```ahk
 curl := LibQurl()
 curl.SetOpt("URL", "https://httpbin.org/get")
@@ -13,7 +15,7 @@ curl.Sync()
 body := curl.GetLastBody()
 ```
 
-That's the minimum viable transfer. See [Getting Started](https://github.com/Qriist/LibQurl/wiki/Getting-Started) for installation, SSL backend selection, and full setup.
+See [Getting Started](https://github.com/Qriist/LibQurl/wiki/Getting-Started) for installation, SSL backend selection, and full setup.
 
 ## Highlights
 

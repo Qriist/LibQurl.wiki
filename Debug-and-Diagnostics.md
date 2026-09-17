@@ -118,7 +118,7 @@ The `Unix` value also supports an optional second `scale` parameter to control i
 ```ahk
 curl.Timestamp("Unix") ;returns epoch in seconds = 1753630567
 curl.Timestamp("Unix", "seconds") ;same as above = 1753630567
-curl.Timestamp("Unix", "float-seconds") ;same as above in float format = 1753630567.746
+curl.Timestamp("Unix", "float-seconds") ;same but as float = 1753630567.746
 ```
 
 | Scale Value | Type |

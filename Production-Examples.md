@@ -150,7 +150,6 @@ Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to serve
     responseHeadersArr := []
 
     for k, v in clonedThumbs {
-        intentHeadersArr.push(headerObj)
         ;stage images
 
         mime_type := this.curl.SetPost(FileOpen(v.path, "r"), easy_handle)
@@ -159,6 +158,7 @@ Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to serve
         ;set mime_type header
         headerObj["Content-Type"] := mime_type
         this.curl.SetHeaders(headerObj, easy_handle)
+        intentHeadersArr.push(headerObj)
 
 
         ;execute
@@ -204,7 +204,7 @@ Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to serve
 
 
     this.curl.EasyCleanup(easy_handle)
-    reason := "Blueksy: all media uploaded"
+    reason := "Bluesky: all media uploaded"
 	valPostObj := this.valPost("pass", reason
         , intentUrl, intentHeadersArr, intentPayloadArr
         , redirectUrlArr, httpCodeArr, responseHeadersArr, responsePayloadArr

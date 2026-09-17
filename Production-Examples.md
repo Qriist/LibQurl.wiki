@@ -3,59 +3,6 @@ This page is for presenting actual working LibQurl code from around different pr
 These aren't intended to be stand alone tutorial examples. Rather, they demonstrate a spectrum of complex problems solved in various ways using the LibQurl interfaces.
 
 
-## Publishing a video on Facebook
-<details>
-  <summary>Code</summary>
-
-```ahk
-Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMassObj) {
-    this.log.add("Facebook: requesting video publish.")
-    easy_handle := this.curl.EasyInit()
-    url := intentUrl := "https://graph.facebook.com/v26.0/" page_id "/video_reels"
-    this.curl.SetOpt("URL", url, easy_handle)
-
-    ; Peep(video_init_obj)
-
-    mime_handle := this.curl.MimeInit(easy_handle)
-    this.curl.AttachMimePart("video_id", video_init_obj["video_id"], mime_handle)
-    this.curl.AttachMimePart("upload_phase", "finish", mime_handle)
-    this.curl.AttachMimePart("video_state", "PUBLISHED", mime_handle)
-    this.curl.AttachMimePart("description", valMassObj["validMass"], mime_handle)
-    this.curl.AttachMimePart("access_token", page_access_token, mime_handle)
-    this.curl.Sync(easy_handle)
-
-    httpCode := this.curl.GetLastStatus(easy_handle)
-    responseHeaders := this.curl.GetLastHeaders(, easy_handle)
-    responsePayload := this.curl.GetLastBody(, easy_handle)
-    redirectUrl := this.curl.GetInfo("EFFECTIVE_URL", easy_handle)
-
-    this.curl.MimeCleanup(mime_handle)
-    this.curl.EasyCleanup(easy_handle)
-
-    if httpCode != 200 {
-        reason := "Facebook: failed to publish video."
-        this.log.add(reason)
-        valPostObj := this.valPost("fail", reason
-            , intentUrl, intentHeaders ??= Null(), intentPayload ??= Null()
-            , redirectUrl, httpCode, responseHeaders, responsePayload
-            , retVal := Null())
-        Peep(valPostObj)
-        return valPostObj
-    }
-
-    ; jsonObj := Json.Load(responsePayload)
-    retVal := video_init_obj["video_id"]
-
-    valPostObj := this.valPost("pass", "OK"
-        , intentUrl, intentHeaders ??= Null(), intentPayload ??= Null()
-        , redirectUrl, httpCode, responseHeaders, responsePayload
-        , retVal)
-    ; Peep(valPostObj)
-    return valPostObj
-}
-```
-</details>
-
 ## Early exit based on a Github repo's current version
 <details>
   <summary>Code</summary>
@@ -117,6 +64,59 @@ If !FileExist(path) {
 
     curl.Sync()
     curl.GetLastBody("File").Close()    ;certutil complains
+}
+```
+</details>
+
+## Publishing a video on Facebook
+<details>
+  <summary>Code</summary>
+
+```ahk
+Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMassObj) {
+    this.log.add("Facebook: requesting video publish.")
+    easy_handle := this.curl.EasyInit()
+    url := intentUrl := "https://graph.facebook.com/v26.0/" page_id "/video_reels"
+    this.curl.SetOpt("URL", url, easy_handle)
+
+    ; Peep(video_init_obj)
+
+    mime_handle := this.curl.MimeInit(easy_handle)
+    this.curl.AttachMimePart("video_id", video_init_obj["video_id"], mime_handle)
+    this.curl.AttachMimePart("upload_phase", "finish", mime_handle)
+    this.curl.AttachMimePart("video_state", "PUBLISHED", mime_handle)
+    this.curl.AttachMimePart("description", valMassObj["validMass"], mime_handle)
+    this.curl.AttachMimePart("access_token", page_access_token, mime_handle)
+    this.curl.Sync(easy_handle)
+
+    httpCode := this.curl.GetLastStatus(easy_handle)
+    responseHeaders := this.curl.GetLastHeaders(, easy_handle)
+    responsePayload := this.curl.GetLastBody(, easy_handle)
+    redirectUrl := this.curl.GetInfo("EFFECTIVE_URL", easy_handle)
+
+    this.curl.MimeCleanup(mime_handle)
+    this.curl.EasyCleanup(easy_handle)
+
+    if httpCode != 200 {
+        reason := "Facebook: failed to publish video."
+        this.log.add(reason)
+        valPostObj := this.valPost("fail", reason
+            , intentUrl, intentHeaders ??= Null(), intentPayload ??= Null()
+            , redirectUrl, httpCode, responseHeaders, responsePayload
+            , retVal := Null())
+        Peep(valPostObj)
+        return valPostObj
+    }
+
+    ; jsonObj := Json.Load(responsePayload)
+    retVal := video_init_obj["video_id"]
+
+    valPostObj := this.valPost("pass", "OK"
+        , intentUrl, intentHeaders ??= Null(), intentPayload ??= Null()
+        , redirectUrl, httpCode, responseHeaders, responsePayload
+        , retVal)
+    ; Peep(valPostObj)
+    return valPostObj
 }
 ```
 </details>

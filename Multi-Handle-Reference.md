@@ -1,5 +1,8 @@
 The multi_handle manages a pool of easy_handles for concurrent, non-blocking transfers. This reference lists the core methods which operate on a multi_handle, their primary function, and links to the official libcurl documentation.
 
+### Official libcurl Reference
+- [libcurl Multi Interface](https://curl.se/libcurl/c/libcurl-multi.html)
+
 ## Lifecycle
 
 | Method | Description | libcurl Reference |

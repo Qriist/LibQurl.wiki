@@ -120,3 +120,95 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
 }
 ```
 </details>
+
+## Uploading multiple photos to Bluesky
+<details>
+  <summary>Code</summary>
+
+```ahk
+Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to server + embed to outObj
+    ;attach embed map
+    outObj["record"]["embed"] := Map(
+        "$type", "app.bsky.embed.images",
+        "images", mediaArr := []
+    )
+
+    ;prepare to upload
+    easy_handle := this.curl.init()
+    url := intentUrl := "https://bsky.social/xrpc/com.atproto.repo.uploadBlob"
+    this.curl.SetOpt("URL", url, easy_handle)
+
+    accessJwt := this.auth["Bluesky"]["accessJwt"]
+    headerObj := Map("Authorization", "Bearer " accessJwt)
+
+	;intentUrlArr := []	;static url
+    intentHeadersArr := []
+    intentPayloadArr := []
+	redirectUrlArr := []
+    httpCodeArr := []
+    responsePayloadArr := []
+    responseHeadersArr := []
+
+    for k, v in clonedThumbs {
+        intentHeadersArr.push(headerObj)
+        ;stage images
+
+        mime_type := this.curl.SetPost(FileOpen(v.path, "r"), easy_handle)
+        intentPayloadArr.Push(FileOpen(v.path, "r"))
+
+        ;set mime_type header
+        headerObj["Content-Type"] := mime_type
+        this.curl.SetHeaders(headerObj, easy_handle)
+
+
+        ;execute
+        this.log.Add("Bluesky: uploading " v.relpath)
+        this.curl.Sync(easy_handle)
+        ; MsgBox this.curl.GetLastBody(, easy_handle)
+
+        ;extract validator params
+        httpCode := this.curl.GetLastStatus(easy_handle)
+        responseHeaders := this.curl.GetLastHeaders(, easy_handle)
+        responsePayload := this.curl.GetLastBody(, easy_handle)
+		redirectUrl := this.curl.GetInfo("EFFECTIVE_URL", easy_handle)
+
+        responseHeadersArr.push(responseHeaders)
+        responsePayloadArr.Push(responsePayload)
+        httpCodeArr.Push(httpCode)
+		redirectUrlArr.Push(redirectUrl)
+
+        ;extract ref data
+        blobObj := JSON.Load(responsePayload)
+        bLink := blobObj["blob"]["ref"]["$link"]
+        bmimeType := blobObj["blob"]["mimeType"]
+        bSize := blobObj["blob"]["size"]
+
+        ;build the ref package
+        pushMap := Map(
+            "alt", "",  ;todo - ALT scanning
+            "image", Map(
+                "$type", "blob",
+                "ref", Map("$link", bLink),
+                "mimeType", bmimeType,
+                "size", bSize
+            ),
+            "aspectRatio", Map(
+                "width", v.width + 0,
+                "height", v.height + 0
+            )
+        )
+        ; msgbox A_Clipboard := this.curl.PrintObj(pushMap)
+        ;attach to outObj
+        mediaArr.Push(pushMap)
+    }
+
+
+    this.curl.EasyCleanup(easy_handle)
+    reason := "Blueksy: all media uploaded"
+	valPostObj := this.valPost("pass", reason
+        , intentUrl, intentHeadersArr, intentPayloadArr
+        , redirectUrlArr, httpCodeArr, responseHeadersArr, responsePayloadArr
+        , retVal := Null())
+}
+```
+</details>

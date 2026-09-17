@@ -52,9 +52,7 @@ curl.SetWebSocketFrameSize(20 * 1024) ; Split frames at 20 KB
 curl := LibQurl()
 
 ; Prepare payload
-payload := FileOpen("data.txt", "r").ReadAll()
-if (StrLen(payload) > 1024 * 10)
-    payload := SubStr(payload, 1, 1024 * 10)
+payload := FileOpen("data.txt", "r").Read()
 
 ; Configure and upgrade to WebSocket
 curl.SetOpt("URL", "wss://ws.postman-echo.com/raw")

@@ -1,5 +1,8 @@
 The `share_handle` allows multiple `easy_handle`s to share state (cookies, DNS cache, SSL sessions) through a common pool. This reference lists the core methods which operate on a `share_handle`, their primary function, and links to the official libcurl documentation.
 
+### Official libcurl Reference
+- [libcurl Share Interface](https://curl.se/libcurl/c/libcurl-share.html)
+
 ## Lifecycle
 
 | Method | Description | libcurl Reference |

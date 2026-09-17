@@ -41,6 +41,8 @@ MsgBox curl.ListHandles()
 
 `DupeInit` creates a new handle that is a logical clone of an existing one. All options are copied. Write and header callbacks are not — the new handle gets a fresh `WriteToMem` target internally.
 
+> Note: due to an unresolved technical issue the class manually rebuilds the easy_handle from the original stored options rather than invoking libcurl's native function. It should give identical results, however.
+
 ```ahk
 original := curl.Init()
 curl.WriteToMem(, original)

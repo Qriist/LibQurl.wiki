@@ -37,3 +37,7 @@
 - [URL Handle Reference](https://github.com/Qriist/LibQurl/wiki/URL-Handle-Reference)
 - [Utility Methods Reference](https://github.com/Qriist/LibQurl/wiki/Utility-Methods-Reference)
 - [WebSocket Reference](https://github.com/Qriist/LibQurl/wiki/WebSocket-Reference)
+
+**API Reference**
+
+- [Working Examples](https://github.com/Qriist/LibQurl/wiki/Working-Examples)

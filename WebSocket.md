@@ -2,11 +2,11 @@ LibQurl provides direct support for the WebSocket protocol over an easy handle. 
 
 ## Converting to WebSocket
 
-`WebSocketConvert` upgrades the existing easy handle connection to a WebSocket handshake. It handles the TCP/TLS setup, HTTP upgrade exchange, and internal framing configuration automatically:
+`WebSocketConvert` upgrades the existing `easy_handle` connection to a WebSocket handshake. It handles the TCP/TLS setup, HTTP upgrade exchange, and internal framing configuration automatically:
 
 ```ahk
-curl.SetOpt("URL", "wss://ws.example.com/socket")
-curl.WebSocketConvert()
+curl.SetOpt("URL", "wss://ws.example.com/socket", easy_handle)
+curl.WebSocketConvert(easy_handle)
 ```
 
 After this call, the handle enters WebSocket mode. `Sync()` is no longer used for the main transfer lifecycle; use `WebSocketSend` and `WebSocketReceive` instead.

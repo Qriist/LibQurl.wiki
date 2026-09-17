@@ -57,6 +57,41 @@ dateStr := curl.GetDate("Thu, 01 Jan 1970 00:00:00 GMT")
 epoch := curl.GetDate("Thu, 01 Jan 1970 00:00:00 GMT", 1)
 ```
 
+## PrintObj
+
+`PrintObj` is a simple tool for recursively formatting AHK Objects, Maps, and Arrays into a human-readable string. It is designed for debugging, inspecting internal library state, and formatting complex data structures for output.
+
+### Example
+
+```ahk
+; Inspect a caught error record
+if (curl.caughtErrors.Length > 0)
+    MsgBox curl.PrintObj(curl.caughtErrors[1])
+
+; Inspect a specific handle's active options
+MsgBox curl.PrintObj(curl.easyHandleMap[easy_handle]["options"])
+
+; Inspect a custom nested structure
+data := Map(
+    "endpoint", "/api/v1",
+    "payload", Map("id", 42, "tags", ["a", "b"])
+)
+MsgBox curl.PrintObj(data)
+```
+
+### Type Handling
+
+The method automatically detects the type of each value and formats it appropriately, truncating complex binary or file objects to a clear identifier instead of dumping raw bytes:
+
+| Type | Output |
+|------|--------|
+| Default (String, Integer, etc.) | Raw value |
+| `Map` / `Array` / `Object` | Recursively indented, respects depth limit |
+| `Buffer` / `MemBuffer` | `[BUFFER]` |
+| `File` | `[FILE]` |
+| "Magic" downloads | `[MAGIC]` |
+
+
 ## Timestamp Generation
 
 `Timestamp` generates the current time in various common formats:

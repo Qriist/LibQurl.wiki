@@ -1,4 +1,6 @@
-This page is for presenting actual working LibQurl code from around different projects I've used it in.
+This page is for presenting actual working LibQurl code from around different projects I've used it in. 
+
+These aren't intended to be stand alone tutorial examples. Rather, they demonstrate a spectrum of complex uses solved in various ways using the LibQurl interfaces.
 
 
 ## Publishing a video on Facebook
@@ -75,7 +77,7 @@ If (currentMcVersion = savedMcVersion)
     ExitApp
 ```
 
-## Naviagating an OAuth2 flow
+## Navigating an OAuth2 flow
 ```ahk
 ;navigating Blizzard's OAuth2 nonsense
 client := IniRead(A_ScriptDir "\auth\auth.ini","auth","Hearthstone_Client")

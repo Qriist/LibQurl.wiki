@@ -43,6 +43,9 @@ MsgBox curl.ListOpts(easy_handle)
 
 LibQurl exposes the full libcurl option set. The following are some of the the most frequently used. For the complete list, see the [libcurl options reference](https://curl.se/libcurl/c/curl_easy_setopt.html).
 
+<details>
+  <summary>Common CURLOPTs</summary>
+
 | Option | Purpose |
 |--------|---------|
 | `URL` | Target URL for the transfer. |
@@ -57,6 +60,7 @@ LibQurl exposes the full libcurl option set. The following are some of the the m
 | `CONNECTTIMEOUT` | Connection timeout in seconds. |
 | `USERAGENT` | Value for the `User-Agent` header. |
 | `ACCEPT_ENCODING` | Accepted compression encodings. Empty string enables all. On by default. |
+</details>
 
 ## Multi Handle Options
 

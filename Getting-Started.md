@@ -1,5 +1,7 @@
 # Getting Started
 
+Note: While the examples in this wiki focus on HTTP/HTTPS, LibQurl exposes the full libcurl option set, including FTP, SFTP, SMTP, POP3, IMAP, and custom protocols. You're thus able to use LibQurl in virtually any network-related AHKv2 project.
+
 ## Prerequisites
 
 - AutoHotkey v2.1-alpha.9 or later

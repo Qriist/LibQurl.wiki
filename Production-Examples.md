@@ -54,8 +54,6 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
 
 ## Early exit based on a github repo's current version
 ```ahk
-curl := LibQurl()
-
 ;determine the latest SQLite3MultipleCiphers source code
 ;this is done before creating the first cmd window to prevent flashes if there's nothing to do
 useragent := "LibQurl/1.2.0 (probably)"
@@ -83,11 +81,11 @@ If (currentMcVersion = savedMcVersion)
 client := IniRead(A_ScriptDir "\auth\auth.ini","auth","Hearthstone_Client")
 secret := IniRead(A_ScriptDir "\auth\auth.ini","auth","Hearthstone_Secret")
 url := "https://oauth.battle.net/token"
-api.curl.SetOpt("URL",url)
-api.curl.SetOpt("USERNAME",client)
-api.curl.SetOpt("PASSWORD",secret)
-api.curl.SetHeaders(Map("Content-Type","application/x-www-form-urlencoded"))
-api.curl.SetPost("grant_type=client_credentials")
-api.curl.Sync()
+curl.SetOpt("URL",url)
+curl.SetOpt("USERNAME",client)
+curl.SetOpt("PASSWORD",secret)
+curl.SetHeaders(Map("Content-Type","application/x-www-form-urlencoded"))
+curl.SetPost("grant_type=client_credentials")
+curl.Sync()
 auth := JSON.load(api.curl.GetLastBody())
 ```

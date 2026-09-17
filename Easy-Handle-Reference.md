@@ -1,5 +1,9 @@
 The Easy Handle is the primary interface for performing HTTP transfers in LibQurl. This reference lists the public Core methods that operate on an `easy_handle`, their primary function, and links to the official libcurl documentation for the underlying mechanism.
 
+### Official libcurl References
+- [libcurl Easy Interface](https://curl.se/libcurl/c/libcurl-easy.html)
+- [libcurl SetOpt Options](https://curl.se/libcurl/c/easy_setopt_options.html)
+
 ## Lifecycle
 
 | Method | Description | libcurl Reference |

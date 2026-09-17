@@ -87,5 +87,5 @@ curl.SetOpt("PASSWORD",secret)
 curl.SetHeaders(Map("Content-Type","application/x-www-form-urlencoded"))
 curl.SetPost("grant_type=client_credentials")
 curl.Sync()
-auth := JSON.load(api.curl.GetLastBody())
+auth := JSON.load(curl.GetLastBody())
 ```

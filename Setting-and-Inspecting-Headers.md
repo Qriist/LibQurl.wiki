@@ -81,8 +81,8 @@ curl.Sync()
 redirectCount := curl.GetInfo("REDIRECT_COUNT")
 allHeaders    := curl.GetAllHeaders()
 
-MsgBox "Redirects: " redirectCount
-MsgBox curl.PrintObj(allHeaders)
+MsgBox "Redirects: " redirectCount "`n`n"
+ . curl.PrintObj(allHeaders)
 ```
 
 The returned array has one entry per redirect hop (including the final destination). Each entry is an array of header objects.

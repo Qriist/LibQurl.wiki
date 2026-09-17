@@ -38,6 +38,6 @@
 - [Utility Methods Reference](https://github.com/Qriist/LibQurl/wiki/Utility-Methods-Reference)
 - [WebSocket Reference](https://github.com/Qriist/LibQurl/wiki/WebSocket-Reference)
 
-**API Reference**
+**Code Snippets**
 
-- [Working Examples](https://github.com/Qriist/LibQurl/wiki/Working-Examples)
+- [Production Examples](https://github.com/Qriist/LibQurl/wiki/Working-Examples)

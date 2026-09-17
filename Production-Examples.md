@@ -1,6 +1,6 @@
 This page is for presenting actual working LibQurl code from around different projects I've used it in. 
 
-These aren't intended to be stand alone tutorial examples. Rather, they demonstrate a spectrum of complex uses solved in various ways using the LibQurl interfaces.
+These aren't intended to be stand alone tutorial examples. Rather, they demonstrate a spectrum of complex problems solved in various ways using the LibQurl interfaces.
 
 
 ## Publishing a video on Facebook

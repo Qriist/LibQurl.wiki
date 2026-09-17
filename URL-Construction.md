@@ -10,7 +10,7 @@ url_handle := curl.UrlInit()
 
 ## Setting Parts
 
-`UrlSet` writes a value to a named part of the URL. Accepts optional flags as an array:
+UrlSet writes a value to a named part of the URL and accepts optional flags as an array:
 
 ```ahk
 ret := curl.UrlSet("SCHEME", "https")

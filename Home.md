@@ -2,7 +2,7 @@
 
 The guiding principle of LibQurl is to abstract away nearly of the lifetime management that the average AHKv2 user would find frustrating about [libcurl](https://curl.se/). 
 
-However, abstracted does not mean absent. There are an immense number of ways to productively use libcurl for network transactions. The defaults are therefore intended to be sane without becoming restricted. This is permeated throughout all areas of the class, including down to which parameters are optional in which method signatures.
+However, abstracted does not mean absent. There are an immense number of ways to productively use libcurl for network transactions. The defaults are therefore intended to be sane without becoming restrictive. This is permeated throughout all areas of the class, including down to which parameters are optional in which method signatures.
 
 ## Quick Example
 

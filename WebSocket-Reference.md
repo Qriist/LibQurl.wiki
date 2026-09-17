@@ -1,5 +1,8 @@
 The WebSocket interface provides framed, protocol-level messaging over an established TCP/TLS connection. The `easy_handle` must be converted to WebSocket mode before any send or receive operations can occur.
 
+### Official libcurl Reference
+- [libcurl WebSocket API](https://curl.se/libcurl/c/libcurl-ws.html)
+
 ## Setup
 
 | Method | Description | libcurl Reference |

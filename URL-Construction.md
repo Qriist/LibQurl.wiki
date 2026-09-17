@@ -69,24 +69,25 @@ fragment := curl.UrlGet("FRAGMENT", url_handle)  ; returns ""
 
 ## Flags
 
-| Flag | Effect |
-|------|--------|
-| `DEFAULT_PORT` | Include default port for scheme |
-| `NO_DEFAULT_PORT` | Omit default port |
-| `DEFAULT_SCHEME` | Assume `http` if missing |
-| `NON_SUPPORT_SCHEME` | Allow non-standard schemes |
-| `PATH_AS_IS` | Store path exactly as given |
-| `DISALLOW_USER` | Reject user component |
-| `URLDECODE` | Decode percent-encoding |
-| `URLENCODE` | Apply percent-encoding |
-| `APPENDQUERY` | Append to existing query |
-| `GUESS_SCHEME` | Infer scheme from context |
-| `NO_AUTHORITY` | Permit URL with no host |
-| `ALLOW_SPACE` | Permit spaces |
-| `PUNYCODE` | Convert to punycode |
-| `PUNY2IDN` | Convert punycode to IDN |
-| `GET_EMPTY` | Allow empty values |
-| `NO_GUESS_SCHEME` | Do not infer scheme |
+| Flag | Effect | Get or Set? |
+|------|--------|:-----------:|
+| `DEFAULT_SCHEME` | Assume `http` if missing | Both |
+| `URLENCODE` | Apply percent-encoding | Both |
+| `ALLOW_SPACE` | Permit spaces | Set |
+| `APPENDQUERY` | Append to existing query | Set |
+| `DISALLOW_USER` | Reject user component | Set |
+| `GUESS_SCHEME` | Infer scheme from context | Set |
+| `NO_AUTHORITY` | Permit URL with no host | Set |
+| `NON_SUPPORT_SCHEME` | Allow non-standard schemes | Set |
+| `PATH_AS_IS` | Store path exactly as given | Set |
+| `DEFAULT_PORT` | Include default port for scheme | Get |
+| `GET_EMPTY` | Allow empty values | Get |
+| `NO_DEFAULT_PORT` | Omit default port | Get |
+| `NO_GUESS_SCHEME` | Do not infer scheme | Get |
+| `PUNY2IDN` | Convert punycode to IDN | Get |
+| `PUNYCODE` | Convert to punycode | Get |
+| `URLDECODE` | Decode percent-encoding | Get |
+
 
 ## Duplicating a URL Handle
 

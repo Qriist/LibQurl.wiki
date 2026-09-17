@@ -21,7 +21,7 @@ body := curl.GetLastBody()
 <details>
   <summary>Explanation</summary>
 
-- `LibQurl()` loads the DLL, initializes libcurl, probes and selects the SSL backend (WolfSSL default), creates the initial multi handle and easy handle, sets sensible defaults (compression, redirects, error buffer, cert bundle), and prepares the Magic download target.
+- `LibQurl()` loads the DLL, initializes libcurl, probes and selects the SSL backend (WolfSSL default), creates the initial  easy_handle, sets sensible defaults (compression, redirects, error buffer, cert bundle), and soft-prepares the Magic download target.
 
 - `SetOpt("URL", ...)` stores the value in the handle's options record and calls `curl_easy_setopt` under the hood to set libcurl's network destination.
 

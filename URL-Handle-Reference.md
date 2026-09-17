@@ -1,5 +1,8 @@
 The `url_handle` provides structured access to individual components of a URL without manual string building or encoding. This reference lists the core methods which operate on a `url_handle`, their primary function, and links to the official libcurl documentation.
 
+### Official libcurl Reference
+- [libcurl URL API](https://curl.se/libcurl/c/libcurl-url.html)
+
 ## Lifecycle
 
 | Method | Description | libcurl Reference |

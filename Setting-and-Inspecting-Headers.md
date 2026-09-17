@@ -34,8 +34,8 @@ curl.SetHeaders(intentHeaders)
 
 | Value | Effect | Example |
 |-------|--------|--------|
-| `""` (empty string) | Disables an internally-used header| `Map("Proxy-Connection", "")` <br> `["Proxy-Connection"]` |
-| `";"` (semicolon) | Adds the header with no value.| `Map("Expect", ";")` <br> `["Expect;"]` | |
+| `""` (empty string) | Disables an internally-used header| `Map("Proxy-Connection", "")` <br> `["Proxy-Connection"]` <br> |
+| `";"` (semicolon) | Adds the header with no value.| `Map("Expect", ";")` <br> `["Expect;"]` <br>| 
 
 ## Retrieving Response Headers
 

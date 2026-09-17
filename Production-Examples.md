@@ -102,7 +102,7 @@ auth := JSON.load(curl.GetLastBody())
 ```
 </details>
 
-## Deconflicting a downloaded file's system access
+## Deconflicting the system's access to a downloaded file
 <details>
   <summary>Code</summary>
 

@@ -2,6 +2,7 @@ The multi_handle manages a pool of easy_handles for concurrent, non-blocking tra
 
 ### Official libcurl Reference
 - [libcurl Multi Interface](https://curl.se/libcurl/c/libcurl-multi.html)
+- [libcurl Multi SetOpt Options](https://curl.se/libcurl/c/multi_setopt_options.html)
 
 ## Lifecycle
 

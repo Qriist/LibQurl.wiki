@@ -23,10 +23,10 @@ Pre-formatted `"Header: value"` strings:
 
 ```ahk
 intentHeaders := [
-        "Authorization: Bearer abc123",
-        "Content-Type: application/json",
-        "X-Custom-Header: 3"
-    ]
+    "Authorization: Bearer abc123",
+    "Content-Type: application/json",
+    "X-Custom-Header: 3"
+]
 curl.SetHeaders(intentHeaders)
 ```
 

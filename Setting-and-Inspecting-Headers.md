@@ -32,10 +32,10 @@ curl.SetHeaders(intentHeaders)
 
 ### Special Values recognized by libcurl
 
-| Value | Effect |
-|-------|--------|
-| `""` (empty string) | Disables an internally-used header. e.g. `Map("Proxy-Connection", "")` or `["Proxy-Connection"]` |
-| `";"` (semicolon) | Adds the header with no value. e.g. `Map("Expect", ";")` or `["Expect;"]` |
+| Value | Effect | Example |
+|-------|--------|--------|
+| `""` (empty string) | Disables an internally-used header| `Map("Proxy-Connection", "")` <br> `["Proxy-Connection"]` |
+| `";"` (semicolon) | Adds the header with no value.| `Map("Expect", ";")` <br> `["Expect;"]` | |
 
 ## Retrieving Response Headers
 

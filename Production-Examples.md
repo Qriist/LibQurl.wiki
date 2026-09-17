@@ -4,6 +4,9 @@ These aren't intended to be stand alone tutorial examples. Rather, they demonstr
 
 
 ## Publishing a video on Facebook
+<details>
+  <summary>Code</summary>
+
 ```ahk
 Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMassObj) {
     this.log.add("Facebook: requesting video publish.")
@@ -51,8 +54,12 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
     return valPostObj
 }
 ```
+</details>
 
 ## Early exit based on a Github repo's current version
+<details>
+  <summary>Code</summary>
+
 ```ahk
 ;determine the latest SQLite3MultipleCiphers source code
 ;this is done before creating the first cmd window to prevent flashes if there's nothing to do
@@ -74,8 +81,12 @@ If (currentMcVersion = savedMcVersion)
     && (currentMcVersion = savedSqlarVersion)
     ExitApp
 ```
+</details>
 
 ## Navigating an OAuth2 flow
+<details>
+  <summary>Code</summary>
+
 ```ahk
 ;navigating Blizzard's OAuth2 nonsense
 client := IniRead(A_ScriptDir "\auth\auth.ini","auth","Hearthstone_Client")
@@ -89,3 +100,23 @@ curl.SetPost("grant_type=client_credentials")
 curl.Sync()
 auth := JSON.load(curl.GetLastBody())
 ```
+</details>
+
+## Deconflicting a downloaded file's system access
+<details>
+  <summary>Code</summary>
+
+```ahk
+If !FileExist(path) {
+    ;acquire the zst
+    console.log("Downloading " record["filename"] "  [" download_index "/" procArr.Length "]")
+    url := domain "/" record["variant"] "/" record["filename"]
+    curl.SetOpt("URL", url)
+    curl.SetOpt("MAX_RECV_SPEED_LARGE", 8000000)
+    curl.WriteToFile(path)
+
+    curl.Sync()
+    curl.GetLastBody("File").Close()    ;certutil complains
+}
+```
+</details>

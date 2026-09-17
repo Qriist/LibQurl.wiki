@@ -50,7 +50,7 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
 }
 ```
 
-## Checking the version of a github repo to decide on an early exit
+## Early exit based on a github repo's current version
 ```ahk
 curl := LibQurl()
 

@@ -18,7 +18,7 @@ ret := curl.UrlSet("HOST", "www.google.com")
 ret := curl.UrlSet("PATH", "/search")
 
 flags := ["APPENDQUERY", "URLENCODE"]
-ret := curl.UrlSet("QUERY", "q=test&lang=en",flags)
+ret := curl.UrlSet("QUERY", "q=test&lang=en", flags)
 ```
 
 ## Getting Parts

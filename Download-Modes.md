@@ -48,8 +48,6 @@ curl.WriteToMagic(1024 ** 2 * 25)
 curl.WriteToMagic(1024 ** 2 * 100)
 ```
 
-The threshold is in bytes. `1024 ** 2` is one megabyte.
-
 ## GetLastBody() & GetLastHeaders()
 
 `GetLastBody()` is the retrieval method that works across all three payload download modes. Regardless of whether the body ended up as a `Buffer` or a `File`, this method hands it back to you. `GetLastHeaders()` functions identically for headers.
@@ -57,6 +55,7 @@ The threshold is in bytes. `1024 ** 2` is one megabyte.
 ### Signature
 
 ```ahk
+GetLastHeaders(returnAsEncoding := "UTF-8", easy_handle?)
 GetLastBody(returnAsEncoding := "UTF-8", easy_handle?)
 ```
 
@@ -80,24 +79,35 @@ It also accepts three **sentinel values** that bypass encoding and return the ra
 
 If the sentinel does not match the stored type, the method falls through to normal text retrieval.
 
-```ahk
-; Get the raw object and check which mode fired
-body := curl.GetLastBody("Object")
-
-switch Type(body) {
-    case "Buffer":
-        MsgBox "In memory. " body.size " bytes."
-    case "File":
-        MsgBox "Flushed to disk. " body.length " bytes."
-}
-```
-
 ### Second Parameter: Handle
 
 Optional. Defaults to the first created easy handle. Pass a specific handle when you have multiple:
 
 ```ahk
 body := curl.GetLastBody(, easy_handle)
+```
+
+### Safely handling returned data objects
+
+All three WriteToX modes (Mem/File/Magic) funnel downloads to either a `File` object or a `Buffer` object. File always writes to a `File`, Mem always writes to a `Buffer`, and Magic can be either based on if it hit the flush threshold or not.
+
+For both object types, pure ASCII/UTF text is returned identically. For example, a 10mb json payload can be parsed with the same calls as a 100mb json payload even though the default Magic flush would result in different underlying objects.
+
+If you're working with binary data then AHK's interactions differ depending on the object in question. A simple switch statement can help you normalize between the two when using Magic mode:
+```ahk
+; Get the raw object and check which mode fired
+body := curl.GetLastBody("Object")
+
+switch Type(body) {
+    case "Buffer":
+        bytes := body.size
+        MsgBox "In memory. " bytes " bytes."
+    case "File":
+        bytes := body.length
+        MsgBox "Flushed to disk. " bytes " bytes."
+}
+
+;script continues using the bytes variable
 ```
 
 ### Integer Convenience

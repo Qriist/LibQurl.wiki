@@ -4,6 +4,7 @@ These aren't intended to be stand alone tutorial examples. Rather, they demonstr
 
 
 ## Early exit based on a Github repo's current version
+This briefly probes a repo to decide if we should bother executing the rest of a build script.
 <details>
   <summary>Code</summary>
 
@@ -31,6 +32,7 @@ If (currentMcVersion = savedMcVersion)
 </details>
 
 ## Navigating an OAuth2 flow
+A simple demonstration of an API's initial token exchange.
 <details>
   <summary>Code</summary>
 
@@ -50,6 +52,9 @@ auth := JSON.load(curl.GetLastBody())
 </details>
 
 ## Deconflicting the system's access to a downloaded file
+This demonstrates releasing LibQurl’s file handle so a subsequent tool (certutil) can acquire the exclusive access it demands. The transfer is also capped to allow usable bandwidth in other browsing as this operates in the background.
+
+
 <details>
   <summary>Code</summary>
 
@@ -69,6 +74,7 @@ If !FileExist(path) {
 </details>
 
 ## Publishing a video on Facebook
+Particularly complex example. Uses a mime_handle to build an outgoing form then plucks many values from the response state for return back to the caller.
 <details>
   <summary>Code</summary>
 
@@ -122,6 +128,8 @@ Api_Facebook_PublishVideoPost(page_id, page_access_token, video_init_obj, valMas
 </details>
 
 ## Uploading multiple photos to Bluesky
+Another particularly complex example. This one sequentially uploads pictures to the Bluesky servers. Then, in the same loop, the server's response to each picture is embedded in an inherited message object used by the caller.
+
 <details>
   <summary>Code</summary>
 
@@ -141,10 +149,10 @@ Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to serve
     accessJwt := this.auth["Bluesky"]["accessJwt"]
     headerObj := Map("Authorization", "Bearer " accessJwt)
 
-	;intentUrlArr := []	;static url
+    ;intentUrlArr := []	;static url
     intentHeadersArr := []
     intentPayloadArr := []
-	redirectUrlArr := []
+    redirectUrlArr := []
     httpCodeArr := []
     responsePayloadArr := []
     responseHeadersArr := []
@@ -170,12 +178,12 @@ Api_Bluesky_Upload_Image_Blobs(clonedThumbs, outObj) {  ;uploads images to serve
         httpCode := this.curl.GetLastStatus(easy_handle)
         responseHeaders := this.curl.GetLastHeaders(, easy_handle)
         responsePayload := this.curl.GetLastBody(, easy_handle)
-		redirectUrl := this.curl.GetInfo("EFFECTIVE_URL", easy_handle)
+        redirectUrl := this.curl.GetInfo("EFFECTIVE_URL", easy_handle)
 
         responseHeadersArr.push(responseHeaders)
         responsePayloadArr.Push(responsePayload)
         httpCodeArr.Push(httpCode)
-		redirectUrlArr.Push(redirectUrl)
+        redirectUrlArr.Push(redirectUrl)
 
         ;extract ref data
         blobObj := JSON.Load(responsePayload)

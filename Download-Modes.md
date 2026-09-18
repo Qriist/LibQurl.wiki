@@ -87,6 +87,20 @@ Optional. Defaults to the first created easy handle. Pass a specific handle when
 body := curl.GetLastBody(, easy_handle)
 ```
 
+### Integer Convenience
+
+If you pass an integer as the first parameter and do not pass a handle, it is reinterpreted as the easy handle:
+
+```ahk
+; These two are equivalent:
+body := curl.GetLastBody(, easy_handle)
+body := curl.GetLastBody(easy_handle)
+
+; These two are also equivalent:
+headers := curl.GetLastHeaders(, easy_handle)
+headers := curl.GetLastHeaders(easy_handle)
+```
+
 ### Safely handling returned data objects
 
 All three WriteToX modes (Mem/File/Magic) funnel downloads to either a `File` object or a `Buffer` object. File always writes to a `File`, Mem always writes to a `Buffer`, and Magic can be either based on if it hit the flush threshold or not.
@@ -110,19 +124,6 @@ switch Type(body) {
 ;script continues using the bytes variable
 ```
 
-### Integer Convenience
-
-If you pass an integer as the first parameter and do not pass a handle, it is reinterpreted as the easy handle:
-
-```ahk
-; These two are equivalent:
-body := curl.GetLastBody(, easy_handle)
-body := curl.GetLastBody(easy_handle)
-
-; These two are also equivalent:
-headers := curl.GetLastHeaders(, easy_handle)
-headers := curl.GetLastHeaders(easy_handle)
-```
 
 ### Quick Reference
 

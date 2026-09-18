@@ -32,7 +32,7 @@ If (currentMcVersion = savedMcVersion)
 </details>
 
 ## Navigating an OAuth2 flow
-A simple demonstration of an API's initial token exchange.
+A simple demonstration of an API's initial token exchange from stored values.
 <details>
   <summary>Code</summary>
 

@@ -115,13 +115,12 @@ body := curl.GetLastBody("Object")
 switch Type(body) {
     case "Buffer":
         bytes := body.size
-        MsgBox "In memory. " bytes " bytes."
     case "File":
         bytes := body.length
-        MsgBox "Flushed to disk. " bytes " bytes."
 }
 
 ;script continues using the bytes variable
+do.something(bytes)
 ```
 
 

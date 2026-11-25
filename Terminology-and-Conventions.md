@@ -6,10 +6,16 @@ LibQurl renames libcurl's two transfer verbs to reflect their intent:
 
 | LibQurl | libcurl | Behavior |
 |---------|---------|----------|
-| `Sync()` | `curl_easy_perform()` | Blocking transfer on a single easy handle. Returns when the transfer is complete. |
-| `Async()` | `curl_multi_perform()` | Non-blocking transfer through a multi handle. Returns immediately; you poll until `still_running` is 0. |
+| `Sync()` | `curl_easy_perform()` | Blocking transfer on a single `easy_handle`. Returns when the transfer is complete. |
+| `Async()` | `curl_multi_perform()` | Non-blocking transfer through a `multi_handle`. Returns immediately; you poll until `still_running` is 0. |
 
 A single `LibQurl()` instance can drive any number of both. All options are remembered per-handle.
+
+A middle option also exists as a convenience interface to smooth AHK UI flow:
+
+| LibQurl | libcurl | Behavior |
+|---------|---------|----------|
+| `SimSync()` | `curl_multi_perform()` | Wraps a single `easy_handle` in a `multi_handle` for the duration of exactly one mananged transfer. This blocking method allows AHK GUIs to remain responsive during long transfers without the need for authoring an explictily asynchronous paradigm. |
 
 ## Handles
 
